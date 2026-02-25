@@ -5,6 +5,7 @@ import type { Employee } from "@/lib/types";
 import { EmployeeActions } from "./employee-actions";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import { Badge } from "../ui/badge";
 
 function SortableHeader({
   label,
@@ -53,6 +54,24 @@ export const employeeColumns: ColumnDef<Employee>[] = [
     header: ({ column }) => (
       <SortableHeader label="Department" column={column} />
     ),
+  },
+  {
+    accessorKey: "today_status",
+    header: "Status",
+    cell: ({ row }) => {
+      const status = row.original.today_status;
+      if (status === null || status === undefined) {
+        return <span className="text-muted-foreground">—</span>;
+      }
+      const label = status === "present" ? "Present" : "Absent";
+      return (
+        <Badge
+          variant={status === "present" ? "default" : "secondary"}
+        >
+          {label}
+        </Badge>
+      );
+    },
   },
   {
     id: "actions",

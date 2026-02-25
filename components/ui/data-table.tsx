@@ -67,6 +67,7 @@ export function DataTable<TData, TValue>({
           searchPlaceholder={searchPlaceholder}
         />
       )}
+      <div className="h-5 flex"></div>
       <div className="overflow-hidden rounded-lg border border-border bg-card p-4">
         <Table>
           <TableHeader>

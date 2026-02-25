@@ -5,6 +5,7 @@ import type {
   CreateEmployeeInput,
   MarkAttendanceInput,
   ApiError,
+  Stats,
 } from "./types";
 
 /** Base URL for API: backend directly on server, proxy on client */
@@ -88,6 +89,14 @@ export async function getEmployees(
   options?: { revalidate?: number }
 ): Promise<EmployeesResponse> {
   return apiFetch<EmployeesResponse>("employees", {
+    revalidate: options?.revalidate,
+  });
+}
+
+export async function getStats(
+  options?: { revalidate?: number }
+): Promise<Stats> {
+  return apiFetch<Stats>("stats", {
     revalidate: options?.revalidate,
   });
 }
