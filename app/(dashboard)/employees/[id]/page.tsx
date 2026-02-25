@@ -14,7 +14,7 @@ export default async function EmployeeAttendancePage({
 
   let attendanceData;
   try {
-    attendanceData = await getAttendance(employeeId, { revalidate: 60 });
+    attendanceData = await getAttendance(employeeId);
   } catch {
     notFound();
   }
