@@ -34,7 +34,7 @@ export function NavMain({
 }) {
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarGroupLabel>HRMS</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible
