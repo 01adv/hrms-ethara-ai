@@ -7,24 +7,24 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
 import { PlusIcon } from "lucide-react";
 import type { Attendance } from "@/lib/types";
 
-interface MarkAttendanceSheetProps {
+interface MarkAttendanceDialogProps {
   employeeId: string;
   todayMarked?: boolean;
 }
@@ -33,13 +33,21 @@ function formatToday(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-export function MarkAttendanceSheet({
+function formatTodayDisplay(): string {
+  return new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+export function MarkAttendanceDialog({
   employeeId,
   todayMarked = false,
-}: MarkAttendanceSheetProps) {
+}: MarkAttendanceDialogProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [date, setDate] = useState(formatToday());
   const [status, setStatus] = useState<Attendance["status"]>("Present");
   const [loading, setLoading] = useState(false);
 
@@ -49,11 +57,10 @@ export function MarkAttendanceSheet({
     try {
       await markAttendance({
         employee_id: employeeId,
-        date,
+        date: formatToday(),
         status,
       });
       setOpen(false);
-      setDate(formatToday());
       setStatus("Present");
       router.refresh();
     } catch (err) {
@@ -64,33 +71,39 @@ export function MarkAttendanceSheet({
   };
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger asChild>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
         <Button size="sm" disabled={todayMarked}>
           <PlusIcon className="size-4" />
           Mark attendance
         </Button>
-      </SheetTrigger>
-      <SheetContent side="right" className="sm:max-w-md">
-        <SheetHeader>
-          <SheetTitle>Mark attendance</SheetTitle>
-          <SheetDescription>
-            Add attendance record for a specific date.
-          </SheetDescription>
-        </SheetHeader>
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader className="space-y-1.5 pb-4">
+          <DialogTitle>Mark attendance</DialogTitle>
+          <DialogDescription>
+            Mark attendance for today. You can only record attendance for the
+            current day.
+          </DialogDescription>
+        </DialogHeader>
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
-            <Label htmlFor="date">Date</Label>
+            <Label htmlFor="date" className="text-sm font-medium">
+              Date
+            </Label>
             <Input
               id="date"
-              type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              required
+              type="text"
+              value={formatTodayDisplay()}
+              disabled
+              readOnly
+              className="bg-muted/50 cursor-not-allowed"
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="status">Status</Label>
+            <Label htmlFor="status" className="text-sm font-medium">
+              Status
+            </Label>
             <Select
               value={status}
               onValueChange={(v) => setStatus(v as Attendance["status"])}
@@ -104,11 +117,13 @@ export function MarkAttendanceSheet({
               </SelectContent>
             </Select>
           </div>
-          <Button type="submit" disabled={loading} className="w-full">
-            {loading ? "Saving..." : "Mark attendance"}
-          </Button>
+          <div className="flex justify-end pt-2">
+            <Button type="submit" disabled={loading}>
+              {loading ? "Saving..." : "Mark attendance"}
+            </Button>
+          </div>
         </form>
-      </SheetContent>
-    </Sheet>
+      </DialogContent>
+    </Dialog>
   );
 }

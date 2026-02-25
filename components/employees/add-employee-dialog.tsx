@@ -33,13 +33,13 @@ export function AddEmployeeDialog() {
     if (open) {
       getNextEmployeeIdAction().then(setNextEmployeeId);
     } else {
-      setNextEmployeeId(null);
+      queueMicrotask(() => setNextEmployeeId(null));
     }
   }, [open]);
 
   useEffect(() => {
     if (prevPendingRef.current && !isPending && state?.success) {
-      setOpen(false);
+      queueMicrotask(() => setOpen(false));
     }
     prevPendingRef.current = isPending;
   }, [isPending, state?.success]);

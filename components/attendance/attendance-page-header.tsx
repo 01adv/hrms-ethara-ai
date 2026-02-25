@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { MarkAttendanceSheet } from "./mark-attendance-sheet";
+import { MarkAttendanceDialog } from "./mark-attendance-dialog";
 import { ChevronLeftIcon } from "lucide-react";
 import type { Attendance } from "@/lib/types";
 
@@ -40,7 +40,7 @@ export function AttendancePageHeader({
           </p>
         </div>
       </div>
-      <MarkAttendanceSheet
+      <MarkAttendanceDialog
         employeeId={employeeId}
         todayMarked={todayMarked}
       />
