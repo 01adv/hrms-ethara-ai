@@ -16,8 +16,8 @@ import {
 
 const data = {
   user: {
-    name: "HR Admin",
-    email: "admin@company.com",
+    name: "Sarah Chen",
+    email: "sarah.chen@ethara.ai",
     avatar: "/avatars/avatar.png",
   },
   navMain: [

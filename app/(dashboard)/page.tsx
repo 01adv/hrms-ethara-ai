@@ -36,7 +36,7 @@ export default async function DashboardPage() {
 
         <h1 className="text-2xl font-semibold">Dashboard</h1>
         <p className="text-muted-foreground text-sm mt-1">
-          Overview of employees and today&apos;s attendance
+          Ethara AI HRMS — Overview of employees and today&apos;s attendance
         </p>
         </div>
         <div className="mt-8 flex gap-4">

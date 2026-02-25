@@ -52,6 +52,13 @@ export function DashboardHeader() {
           orientation="vertical"
           className="mr-2 data-[orientation=vertical]:h-4"
         />
+        <span className="hidden md:inline-flex text-xs font-medium text-muted-foreground mr-2">
+          Ethara AI HRMS
+        </span>
+        <Separator
+          orientation="vertical"
+          className="mr-2 data-[orientation=vertical]:h-4 hidden md:block"
+        />
         <Breadcrumb>
           <BreadcrumbList>
             {breadcrumbs.map((crumb, index) => (
