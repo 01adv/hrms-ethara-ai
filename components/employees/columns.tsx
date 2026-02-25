@@ -77,7 +77,10 @@ export const employeeColumns: ColumnDef<Employee>[] = [
     id: "actions",
     enableSorting: false,
     cell: ({ row }) => (
-      <EmployeeActions employeeId={row.original.employee_id} />
+      <EmployeeActions
+        employeeId={row.original.employee_id}
+        todayStatus={row.original.today_status ?? undefined}
+      />
     ),
   },
 ];

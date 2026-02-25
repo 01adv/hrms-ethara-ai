@@ -31,11 +31,22 @@ export default async function DashboardPage() {
 
   return (
     <div className="max-w-7xl w-full mx-auto px-4 py-8">
-      <div className="mb-8">
+      <div className="flex items-center justify-between">
+        <div>
+
         <h1 className="text-2xl font-semibold">Dashboard</h1>
         <p className="text-muted-foreground text-sm mt-1">
           Overview of employees and today&apos;s attendance
         </p>
+        </div>
+        <div className="mt-8 flex gap-4">
+        <Button asChild >
+          <Link href="/employees">
+            View Employees
+            <ChevronRightIcon className="ml-2 size-4" />
+          </Link>
+        </Button>
+      </div>
       </div>
       <div className="h-10 flex"></div>
 
@@ -45,7 +56,7 @@ export default async function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Total Employees
             </CardTitle>
-            <Users className="size-4 text-muted-foreground" />
+            <Users className="size-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.total_employees}</div>
@@ -57,7 +68,7 @@ export default async function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Today Present
             </CardTitle>
-            <UserCheck className="size-4 text-green-600 dark:text-green-400" />
+            <UserCheck className="size-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-green-600 dark:text-green-400">
@@ -71,7 +82,7 @@ export default async function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Today Absent
             </CardTitle>
-            <UserX className="size-4 text-amber-600 dark:text-amber-400" />
+            <UserX className="size-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-amber-600 dark:text-amber-400">
@@ -85,7 +96,7 @@ export default async function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Today Not Marked
             </CardTitle>
-            <UserMinus className="size-4 text-muted-foreground" />
+            <UserMinus className="size-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.today_not_marked}</div>
@@ -97,7 +108,7 @@ export default async function DashboardPage() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Total Present Days
             </CardTitle>
-            <CalendarCheck className="size-4 text-muted-foreground" />
+              <CalendarCheck className="size-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.total_present_days}</div>
@@ -107,14 +118,7 @@ export default async function DashboardPage() {
       </div>
 
         <div className="h-10 flex"></div>
-      <div className="mt-8 flex gap-4">
-        <Button asChild variant="outline">
-          <Link href="/employees">
-            View Employees
-            <ChevronRightIcon className="ml-2 size-4" />
-          </Link>
-        </Button>
-      </div>
+      
     </div>
   );
 }

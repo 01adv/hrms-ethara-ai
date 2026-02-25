@@ -27,6 +27,8 @@ import type { Attendance } from "@/lib/types";
 interface MarkAttendanceDialogProps {
   employeeId: string;
   todayMarked?: boolean;
+  /** Custom trigger (e.g. icon button). When provided, replaces the default trigger. */
+  trigger?: React.ReactNode;
 }
 
 function formatToday(): string {
@@ -45,6 +47,7 @@ function formatTodayDisplay(): string {
 export function MarkAttendanceDialog({
   employeeId,
   todayMarked = false,
+  trigger,
 }: MarkAttendanceDialogProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -73,10 +76,12 @@ export function MarkAttendanceDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="sm" disabled={todayMarked}>
-          <PlusIcon className="size-4" />
-          Mark attendance
-        </Button>
+        {trigger ?? (
+          <Button size="sm" disabled={todayMarked}>
+            <PlusIcon className="size-4" />
+            Mark attendance
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader className="space-y-1.5 pb-4">

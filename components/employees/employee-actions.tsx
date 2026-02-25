@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { deleteEmployee } from "@/lib/api";
+import { MarkAttendanceDialog } from "@/components/attendance/mark-attendance-dialog";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,14 +16,16 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { CalendarDays, Trash2 } from "lucide-react";
+import { CalendarDays, ClipboardCheck, Trash2 } from "lucide-react";
 
 interface EmployeeActionsProps {
   employeeId: string;
+  todayStatus?: "present" | "absent" | null;
 }
 
-export function EmployeeActions({ employeeId }: EmployeeActionsProps) {
+export function EmployeeActions({ employeeId, todayStatus }: EmployeeActionsProps) {
   const router = useRouter();
+  const isMarked = todayStatus === "present" || todayStatus === "absent";
 
   const handleDelete = async () => {
     try {
@@ -35,6 +38,23 @@ export function EmployeeActions({ employeeId }: EmployeeActionsProps) {
 
   return (
     <div className="flex items-center gap-1">
+      {!isMarked && (
+        <MarkAttendanceDialog
+          employeeId={employeeId}
+          todayMarked={false}
+          trigger={
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="h-8 w-8"
+              title="Mark attendance"
+            >
+              <ClipboardCheck className="size-4" />
+              <span className="sr-only">Mark attendance</span>
+            </Button>
+          }
+        />
+      )}
       <Button
         variant="ghost"
         size="icon-sm"

@@ -47,6 +47,7 @@ const data = {
         { title: "Engineering", url: "/employees" },
         { title: "Operations", url: "/employees" },
       ],
+      isActive: false,
     },
     {
       title: "Settings",
@@ -57,6 +58,7 @@ const data = {
         { title: "Team", url: "/" },
         { title: "Billing", url: "/" },
       ],
+      isActive: false,
     },
   ],
 }
