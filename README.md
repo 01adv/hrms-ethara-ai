@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ethara AI HRMS — Frontend
+
+Next.js frontend for **Ethara AI HRMS** (Human Resource Management System), a lightweight HR tool for employee and attendance management.
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **UI**: React 19, Tailwind CSS 4, shadcn/ui, Radix UI
+- **Data**: TanStack Table (sorting, filtering, pagination)
+- **Icons**: Lucide React
+
+## Features
+
+- **Dashboard** — Stats overview: total employees, today's present/absent/not marked, total present days
+- **Employee Management** — List, add, delete employees with search and pagination
+- **Attendance** — Mark attendance (Present/Absent) for today; view per-employee attendance history
+- **Today Status** — Each employee row shows today's status; quick mark-attendance icon when not marked
+
+## Project Structure
+
+```
+frontend/
+├── app/
+│   ├── (dashboard)/           # Dashboard layout (sidebar + header)
+│   │   ├── page.tsx           # Dashboard stats
+│   │   └── employees/
+│   │       ├── page.tsx       # Employee list
+│   │       └── [id]/page.tsx  # Employee attendance detail
+│   ├── api/hrms/[...path]/    # API proxy to backend
+│   ├── layout.tsx
+│   └── globals.css
+├── components/
+│   ├── attendance/            # Mark dialog, attendance list, columns
+│   ├── employees/             # Add dialog, actions, columns
+│   ├── sidebar/               # Nav, org display, user menu
+│   ├── ui/                    # shadcn components
+│   └── dashboard-header.tsx
+└── lib/
+    ├── api.ts                 # API client (employees, attendance, stats)
+    └── types.ts               # TypeScript interfaces
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- Backend API running (see `py-backend/README.md`)
+
+### Install & Run
 
 ```bash
+cd frontend
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local` in the frontend root:
 
-## Learn More
+```env
+API_URL=http://localhost:8000
+```
 
-To learn more about Next.js, take a look at the following resources:
+- **Server-side**: Fetches directly from `API_URL` (e.g. `http://localhost:8000/api/...`)
+- **Client-side**: Uses same-origin proxy at `/api/hrms/*` which forwards to `API_URL/api/*`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+npm start
+```
 
-## Deploy on Vercel
+## API Integration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Endpoint              | Usage                          |
+|-----------------------|--------------------------------|
+| `GET /api/employees`  | List employees (with today_status) |
+| `POST /api/employees` | Create employee                |
+| `DELETE /api/employees/:id` | Delete employee         |
+| `GET /api/employees/:id/attendance` | List attendance      |
+| `POST /api/attendance` | Mark attendance              |
+| `GET /api/stats`      | Dashboard stats                |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+| Command       | Description              |
+|---------------|--------------------------|
+| `npm run dev` | Start dev server (port 3000) |
+| `npm run build` | Production build       |
+| `npm start`   | Start production server |
+| `npm run lint` | Run ESLint             |
